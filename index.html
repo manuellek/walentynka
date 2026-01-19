@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Walentynka</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: radial-gradient(circle at top, #2a0f1f, #0d0d0d);
+            color: white;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .screen {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            z-index: 0;
+        }
+
+        .screen.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .buttons {
+            position: relative;
+            width: 260px;
+            height: 60px;
+        }
+
+        button {
+            padding: 14px 28px;
+            font-size: 18px;
+            cursor: pointer;
+            border: none;
+            border-radius: 6px;
+        }
+
+        .yes {
+            background: #e63946;
+            color: white;
+        }
+
+        .no {
+            background: #444;
+            color: white;
+            position: fixed;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            animation: float 6s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(100vh);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-10vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- EKRAN 1 -->
+<div class="screen active" id="screen1">
+    <h1>Kochanie,<br>czy zostaniesz moją walentynką?</h1>
+
+    <div class="buttons">
+        <button class="yes" onclick="tak()">Tak ❤️</button>
+        <button class="no" id="noBtn">Nie</button>
+    </div>
+</div>
+
+<!-- EKRAN 2 -->
+<div class="screen" id="screen2">
+    <h1>Cieszę się, że się zgodziłaś ❤️</h1>
+    <p>Bardzo Cię kocham!!!</p>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+
+    function moveNoButton() {
+        const btnWidth = noBtn.offsetWidth;
+        const btnHeight = noBtn.offsetHeight;
+
+        const maxX = window.innerWidth - btnWidth;
+        const maxY = window.innerHeight - btnHeight;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    // start obok "Tak"
+    window.onload = () => {
+        const yesBtn = document.querySelector(".yes");
+        const rect = yesBtn.getBoundingClientRect();
+        noBtn.style.left = rect.right + 20 + "px";
+        noBtn.style.top = rect.top + "px";
+    };
+
+    // DESKTOP
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("click", moveNoButton);
+
+    // MOBILE
+    noBtn.addEventListener("touchstart", (e) => {
+        e.preventDefault();
+        moveNoButton();
+    });
+
+    noBtn.addEventListener("touchmove", (e) => {
+        e.preventDefault();
+        moveNoButton();
+    });
+
+    function tak() {
+        document.getElementById("screen1").classList.remove("active");
+        document.getElementById("screen2").classList.add("active");
+
+        for (let i = 0; i < 40; i++) {
+            createHeart();
+        }
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (16 + Math.random() * 26) + "px";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }
+</script>
+
+</body>
+</html>
